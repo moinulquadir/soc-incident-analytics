@@ -1,4 +1,4 @@
--- SOC Incident Analytics: recruiter-facing SQL examples
+-- SOC Incident Analytics: analysis queries (run in notebooks/03_sql_analysis.ipynb)
 SELECT severity,COUNT(*) AS incidents,SUM(CASE WHEN status='Resolved' THEN 1 ELSE 0 END) AS resolved,
 ROUND(100.0*SUM(CASE WHEN status='Resolved' THEN 1 ELSE 0 END)/COUNT(*),1) AS resolution_rate_pct
 FROM incidents_clean GROUP BY severity ORDER BY severity;
